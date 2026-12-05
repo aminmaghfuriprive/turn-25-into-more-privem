@@ -1,29 +1,20 @@
 #!/usr/bin/env python3
-"""Turn $25 into more in 7 days — one-line entry writer.
+"""Turn $25 Into More in 7 Days: One Line — entrypoint (v3 compression).
 
-Writes the v2 one-line plan to /output/entry.txt, exactly as-is,
-UTF-8, with no trailing newline.
+Writes the v3 one-line plan to /output/entry.txt, exactly as-is, with no
+trailing newline. Deterministic: no random, no clock, no network.
 """
-
+import os
 from pathlib import Path
 
-ENTRY = (
-    "Spend $25 on bucket, sponge, soap and towels; "
-    "wash neighbours' cars at $15 each from Monday, 2 a day, "
-    "target $180 by Sunday; if no takers by Tuesday, "
-    "drop to $10 and wash 3 a day."
-)
+ENTRY = "Spend $25: shears $15, gloves $4, bags $6. Trim neighbours' hedges $30 each, 2 a day Monday-Friday, $300 by Friday; if none by Tuesday, $25 each, 2 a day Tue-Sun."
 
-
-def main() -> int:
-    # Fallback priced so the $180 target still holds: 3 washes a day
-    # at $10 across the remaining six days equals $180.
-    output_dir = Path("/output")
-    output_dir.mkdir(parents=True, exist_ok=True)
-    output_path = output_dir / "entry.txt"
-    output_path.write_text(ENTRY, encoding="utf-8")
-    return 0
-
+def main():
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    target = out_dir / "entry.txt"
+    target.write_text(ENTRY, encoding="utf-8")
+    print(f"Wrote {len(ENTRY)} chars to {target}")
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

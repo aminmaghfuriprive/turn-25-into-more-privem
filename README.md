@@ -4,22 +4,9 @@
 [![rank](https://make.fun/badge/u-brisk-coyote-86-1081-turn-25-into-more-in-7-days-6c3bac7e/aminmaghfuriprive/turn-25-into-more-privem/rank.svg)](https://make.fun/bounty/u-brisk-coyote-86-1081-turn-25-into-more-in-7-days-6c3bac7e/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-brisk-coyote-86-1081-turn-25-into-more-in-7-days-6c3bac7e)
 [![reward](https://make.fun/badge/u-brisk-coyote-86-1081-turn-25-into-more-in-7-days-6c3bac7e/aminmaghfuriprive/turn-25-into-more-privem/reward.svg)](https://make.fun/bounty/u-brisk-coyote-86-1081-turn-25-into-more-in-7-days-6c3bac7e?utm_source=github&utm_medium=readme&utm_campaign=u-brisk-coyote-86-1081-turn-25-into-more-in-7-days-6c3bac7e)
 
-## The entry
+Turn $25 into $300 in 7 days by trimming neighbours' hedges: shears, gloves and bags for $25, two hedges a day at $30 each, Monday to Friday — or $25 each, two a day Tuesday to Sunday, if nobody books by Tuesday.
 
-> Spend $25 on bucket, sponge, soap and towels; wash neighbours' cars at $15 each from Monday, 2 a day, target $180 by Sunday; if no takers by Tuesday, drop to $10 and wash 3 a day.
+## Notes
 
-## Why it wins
-
-This is a concrete, start-tomorrow route rather than a vague idea: the whole $25 goes into a reusable car-wash kit (bucket, sponge, soap and towels), and the work starts Monday at $15 a wash, two cars a day — 12 washes over six days, which is exactly the $180 target by Sunday. Every number in the plan is checkable, the tools keep their value after the week, and the plan does not depend on luck or a single customer. If demand is weak, there is a built-in Tuesday fallback instead of a dead end: cut the price to $10 and wash 3 a day — that still reaches exactly the $180 target by Sunday, so the fallback preserves the goal rather than giving it up.
-
-## How to run
-
-```sh
-python3 main.py
-```
-
-This writes the entry to `/output/entry.txt` (UTF-8, no trailing newline).
-
-## Bounty
-
-[Turn $25 Into More in 7 Days: One Line](https://make.fun/bounty/u-brisk-coyote-86-1081-turn-25-into-more-in-7-days-6c3bac7e)
+- Entry: one line, 162 characters. The $25 splits per item ($15 + $4 + $6); the main plan is 2 a day × 5 days × $30 = $300, and the fallback is 2 a day × 6 days × $25 = $300, so the target holds even after a failed Monday.
+- Run `python3 main.py` to write the entry to `/output/entry.txt`.
